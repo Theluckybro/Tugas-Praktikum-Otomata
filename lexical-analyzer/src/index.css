@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: #0f1117;
+  color: #e2e8f0;
+}
+
+.token-keyword   { color: #c792ea; }
+.token-operator  { color: #89ddff; }
+.token-identifier{ color: #82aaff; }
+.token-literal   { color: #c3e88d; }
+.token-comment   { color: #546e7a; font-style: italic; }
+.token-string    { color: #f78c6c; }
+.token-unknown   { color: #ff5370; }
+
+textarea, pre {
+  font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #1e2130; }
+::-webkit-scrollbar-thumb { background: #3a3f5c; border-radius: 3px; }
