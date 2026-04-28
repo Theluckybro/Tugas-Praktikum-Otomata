@@ -1,9 +1,10 @@
 import React, { useState, useCallback, lazy, Suspense } from 'react'
-import { Upload, Play, Trash2, Download, ChevronDown, Code2, Table2, GitBranch } from 'lucide-react'
+import { Upload, Play, Trash2, Download, ChevronDown, Code2, Table2, GitBranch, Cpu } from 'lucide-react'
 import { tokenize, detectLang } from './tokenizer/lexer.js'
 import TokenTable from './components/TokenTable.jsx'
 
-const AutomataView = lazy(() => import('./components/AutomataView.jsx'))
+const AutomataView  = lazy(() => import('./components/AutomataView.jsx'))
+const FsmSimulator  = lazy(() => import('./fsm/FsmSimulator.jsx'))
 
 const SAMPLE_CODE = {
   c: `#include <stdio.h>
@@ -85,6 +86,8 @@ const TABS = [
 ]
 
 export default function App() {
+  const [page, setPage] = useState('lexer')  // 'lexer' | 'fsm'
+
   const [source, setSource] = useState(SAMPLE_CODE.c)
   const [lang, setLang] = useState('c')
   const [tokens, setTokens] = useState([])
@@ -164,12 +167,31 @@ export default function App() {
               <Code2 size={20} className="text-white" />
             </div>
             <div>
-              <h1 className="text-base font-bold text-white leading-tight">Lexical Analyzer</h1>
-              <p className="text-xs text-gray-500">DFA-based Tokenizer — Praktikum Otomata</p>
+              <h1 className="text-base font-bold text-white leading-tight">Praktikum Otomata</h1>
+              <p className="text-xs text-gray-500">DFA Lexical Analyzer · FSM Simulator</p>
             </div>
           </div>
+
+          {/* Page switcher */}
+          <nav className="flex items-center gap-1 bg-gray-800 rounded-lg p-1">
+            <button
+              onClick={() => setPage('lexer')}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors
+                ${page === 'lexer' ? 'bg-gray-700 text-white' : 'text-gray-400 hover:text-gray-200'}`}
+            >
+              <Code2 size={13} /> Lexical Analyzer
+            </button>
+            <button
+              onClick={() => setPage('fsm')}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors
+                ${page === 'fsm' ? 'bg-gray-700 text-white' : 'text-gray-400 hover:text-gray-200'}`}
+            >
+              <Cpu size={13} /> FSM Simulator
+            </button>
+          </nav>
+
           <div className="flex items-center gap-2 text-xs text-gray-500">
-            {hasRun && (
+            {page === 'lexer' && hasRun && (
               <span className="bg-green-900/40 text-green-400 border border-green-800 px-2 py-1 rounded-full">
                 {tokens.length} tokens
               </span>
@@ -178,6 +200,15 @@ export default function App() {
         </div>
       </header>
 
+      {/* FSM Simulator page */}
+      {page === 'fsm' && (
+        <Suspense fallback={<div className="flex items-center justify-center h-64 text-gray-500 text-sm">Loading…</div>}>
+          <FsmSimulator />
+        </Suspense>
+      )}
+
+      {/* Lexical Analyzer page */}
+      {page === 'lexer' && (
       <div className="max-w-7xl mx-auto px-4 py-6 flex flex-col gap-6">
         {/* Controls bar */}
         <div className="flex flex-wrap items-center gap-3">
@@ -305,6 +336,7 @@ export default function App() {
           </div>
         </div>
       </div>
+      )}
     </div>
   )
 }
